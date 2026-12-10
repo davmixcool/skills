@@ -12,8 +12,7 @@ Usage:
   Look at the debug image once and fix any box that grabbed a decoration
   (sparkle, sweat drop) by editing meta.json by hand.
 
-The top-edge rule assumes light, bluish hair (blue > red). For other hair
-colours, adjust find_top().
+The top edge uses the same background-distance mask used to locate tiles.
 """
 import json
 import os
@@ -36,8 +35,8 @@ def runs(v, min_len=50):
     return [r for r in out if r[1] - r[0] > min_len]
 
 
-def find_top(col, y_start):
-    tops = np.where(col[:, 2] - col[:, 0] > 3)[0]
+def find_top(mask_col, y_start):
+    tops = np.flatnonzero(mask_col)
     return y_start + int(tops[0]) if len(tops) else y_start + 4
 
 
@@ -55,7 +54,7 @@ def tiles(path, W, H):
             xs = np.where(s < 600)[0]
             L = x0 + int(xs[0]) if len(xs) else x0
             ys0 = max(y0 - 4, 0)
-            T = find_top(a[ys0:y1 + 1, cx], ys0)
+            T = find_top(m[ys0:y1 + 1, cx], ys0)
             out.append(im.crop((L, T, L + W, T + H)))
     return out
 
