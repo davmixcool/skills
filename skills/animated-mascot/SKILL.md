@@ -84,7 +84,7 @@ Good reaction set, each with its product moment:
 Once the person attaches the approved sheet, copy it into its own working folder and run the scripts with the venv's Python and `-I` (see Requirements).
 
 1. **Find the tiles.** Sample the background at (5,5). Mark pixels whose summed RGB distance from it is over 60. Take runs longer than 50px along the rows and along the columns; their intersections are the tiles.
-2. **Measure exact edges.** Left edge: the first x at mid-height whose RGB sum is under 600. Top edge: the first y in the center column where blue is more than red + 3 (this suits light, bluish hair; adjust it for other hair colors). Bottom edge: the last skin-colored pixel in the center column.
+2. **Measure exact edges.** Left edge: the first x at mid-height whose RGB sum is under 600. Top edge: the first foreground pixel in the center column, using the same background mask as step 1. Bottom edge: the last skin-colored pixel in the center column.
 3. **Crop and mask.** Crop every tile to one fixed size (about 320×345 for a 1536×1024 sheet), so frames never jitter. Apply a rounded-rectangle alpha mask inset about 2px, which removes the sheet's background edge.
 4. **Detect each tile's eyes.** Search below 60% of the tile height, at least 14px from the edges. Find white pixels (min channel over 238, near-neutral) together with dark pixels (RGB sum under 330), separately for the left and right halves. Closed eyes have no white, so use the dark pixels alone.
 5. **Sample the skin color** at (W/2, H−8).
